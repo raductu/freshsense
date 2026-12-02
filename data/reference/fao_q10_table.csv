@@ -1,0 +1,6 @@
+temp_low_c,temp_high_c,assumed_q10,relative_life_at_low_temp_table
+0,10,3.0,100
+10,20,2.5,33
+20,30,2.0,13
+30,40,1.5,7
+40,,,4

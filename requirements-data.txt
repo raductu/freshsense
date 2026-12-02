@@ -1,0 +1,4 @@
+# Partie 1 (Donnees) : dependances minimales. TensorFlow n'est requis que pour load_images.py.
+numpy>=1.24
+pillow>=10.0
+pandas>=2.0
