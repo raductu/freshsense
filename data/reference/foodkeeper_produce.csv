@@ -1,0 +1,14 @@
+fruit,vision_classes,foodkeeper_id,foodkeeper_name,storage,field,min,max,metric,min_days,max_days,tip_verbatim
+apple,FreshApple|RottenApple,248,Apples,pantry,DOP_Pantry,3,3,Weeks,21,21,
+apple,FreshApple|RottenApple,248,Apples,refrigerator,DOP_Refrigerate,4,6,Weeks,28,42,
+banana,FreshBanana|RottenBanana,251,Bananas,pantry,Pantry,,,When Ripe,,,"Ripe is when this item is tender, fully developed and ready to eat."
+banana,FreshBanana|RottenBanana,251,Bananas,refrigerator,Refrigerate,3,3,Days,3,3,Timeline for refrigerator applies to ripe fruit; skin will blacken.
+grape,FreshGrape|RottenGrape,261,Grapes,pantry,DOP_Pantry,1,1,Days,1,1,
+grape,FreshGrape|RottenGrape,261,Grapes,refrigerator,DOP_Refrigerate,1,1,Weeks,7,7,
+guava,FreshGuava|RottenGuava,262,Guava,pantry,Pantry,,,When Ripe,,,"Ripe is when this item is tender, fully developed and ready to eat. Note, these spoil quickly."
+guava,FreshGuava|RottenGuava,262,Guava,refrigerator,Refrigerate,2,4,Days,2,4,Timeline for refrigerator applies to ripe fruit.
+orange,FreshOrange|RottenOrange,256,"Citrus fruit (lemon, lime, orange, grapefruit, tangerines, clementines)",pantry,DOP_Pantry,10,10,Days,10,10,
+orange,FreshOrange|RottenOrange,256,"Citrus fruit (lemon, lime, orange, grapefruit, tangerines, clementines)",refrigerator,DOP_Refrigerate,10,21,Days,10,21,
+pomegranate,FreshPomegranate|RottenPomegranate,269,Pomegranate,pantry,DOP_Pantry,2,5,Days,2,5,
+pomegranate,FreshPomegranate|RottenPomegranate,269,Pomegranate,refrigerator,DOP_Refrigerate,1,3,Months,30,90,
+strawberry,FreshStrawberry|RottenStrawberry,481,Strawberries,refrigerator,DOP_Refrigerate,2,3,Days,2,3,

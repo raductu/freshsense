@@ -1,0 +1,6 @@
+# donnees volumineuses : regenerees par les scripts, jamais versionnees
+data/raw/
+data/processed/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
