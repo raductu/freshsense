@@ -1,0 +1,18 @@
+[
+  {"name": "Apple cinnamon oatmeal", "ingredients": ["apple", "oats", "milk", "cinnamon"], "minutes": 10},
+  {"name": "Banana pancakes", "ingredients": ["banana", "eggs", "flour", "milk"], "minutes": 20},
+  {"name": "Banana-strawberry smoothie", "ingredients": ["banana", "strawberry", "yogurt"], "minutes": 5},
+  {"name": "Banana bread", "ingredients": ["banana", "flour", "eggs", "butter", "sugar"], "minutes": 70},
+  {"name": "Orange & apple fruit salad", "ingredients": ["orange", "apple", "banana", "honey"], "minutes": 10},
+  {"name": "Fresh orange juice", "ingredients": ["orange"], "minutes": 5},
+  {"name": "Tomato-cucumber salad", "ingredients": ["tomato", "cucumber", "olive oil", "onion"], "minutes": 10},
+  {"name": "Shakshuka", "ingredients": ["tomato", "bell_pepper", "eggs", "onion"], "minutes": 30},
+  {"name": "Tomato pasta sauce", "ingredients": ["tomato", "garlic", "olive oil", "pasta"], "minutes": 25},
+  {"name": "Stuffed bell peppers", "ingredients": ["bell_pepper", "rice", "tomato", "cheese"], "minutes": 45},
+  {"name": "Greek salad", "ingredients": ["tomato", "cucumber", "bell_pepper", "feta", "olive oil"], "minutes": 15},
+  {"name": "Caesar-style lettuce wraps", "ingredients": ["lettuce", "chicken", "parmesan"], "minutes": 20},
+  {"name": "Garden salad", "ingredients": ["lettuce", "tomato", "cucumber", "olive oil"], "minutes": 10},
+  {"name": "Strawberry yogurt parfait", "ingredients": ["strawberry", "yogurt", "granola"], "minutes": 5},
+  {"name": "Apple crumble", "ingredients": ["apple", "flour", "butter", "sugar"], "minutes": 50},
+  {"name": "Gazpacho", "ingredients": ["tomato", "cucumber", "bell_pepper", "garlic", "olive oil"], "minutes": 20}
+]

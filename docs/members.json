@@ -1,0 +1,11 @@
+{
+  "_help": "Fill in every field, then run: python scripts/update_blog.py  (placeholders in [brackets] are highlighted yellow in the blog until replaced)",
+  "university": "Hanyang University",
+  "video_url": "",
+  "members": [
+    {"name": "Clara [Surname]",  "department": "[Department]", "email": "[email@hanyang.ac.kr]"},
+    {"name": "Daphné [Surname]", "department": "[Department]", "email": "[email@hanyang.ac.kr]"},
+    {"name": "Radu [Surname]",   "department": "[Department]", "email": "[email@hanyang.ac.kr]"},
+    {"name": "Sygne [Surname]",  "department": "[Department]", "email": "[email@hanyang.ac.kr]"}
+  ]
+}

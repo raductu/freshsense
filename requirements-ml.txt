@@ -1,0 +1,9 @@
+# Model training (Clara + Daphné)
+tensorflow>=2.16
+scikit-learn>=1.4
+xgboost>=2.0
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
+joblib>=1.3
+pillow>=10.0

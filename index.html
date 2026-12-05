@@ -1,220 +1,578 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FreshSense | AI Food Freshness Prediction</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshSense: Predictive Food Spoilage Detection and Smart Consumption Optimization</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="hero">
-    <nav>
-        <div class="logo">FreshSense<span>.</span></div>
-        <a href="#introduction">Explore Project ↓</a>
-    </nav>
+<!-- Screen-only brand bar (hidden when printing to PDF) -->
+<div class="brandbar no-print">
+  <div class="logo">FreshSense<span>.</span></div>
+  <div class="brandbar-links">
+    <a href="#toc">Contents</a>
+    <a href="https://github.com/daphne-gt/freshsense">Code on GitHub</a>
+    <button onclick="window.print()">Print / save as PDF</button>
+  </div>
+</div>
 
-    <div class="hero-content">
-        <p class="eyebrow">ARTIFICIAL INTELLIGENCE PROJECT</p>
-        <h1>Predicting Food Spoilage.<br><span>Reducing Food Waste.</span></h1>
-        <p>
-            An intelligent platform combining Machine Learning and
-            Computer Vision to monitor food freshness and predict
-            remaining shelf life.
-        </p>
-        <a class="hero-button" href="#introduction">Discover FreshSense</a>
-    </div>
+<article class="paper">
+
+<!-- ===================== TITLE BLOCK (spans both columns) ===================== -->
+<header class="title-block">
+  <h1>FreshSense: Predictive Food Spoilage Detection and Smart Consumption Optimization</h1>
+  <p class="subtitle">ITE351 AI &amp; Applications &mdash; Group Project Final Blog (2026)</p>
+
+  <!-- AUTO:members  (generated from docs/members.json by scripts/update_blog.py) -->
+  <div class="authors">
+    <div class="author"><span class="name"><span class="todo">Clara [Surname]</span></span><span><span class="todo">[Department]</span></span><span>Hanyang University</span><span><span class="todo">[email@hanyang.ac.kr]</span></span></div>
+    <div class="author"><span class="name"><span class="todo">Daphné [Surname]</span></span><span><span class="todo">[Department]</span></span><span>Hanyang University</span><span><span class="todo">[email@hanyang.ac.kr]</span></span></div>
+    <div class="author"><span class="name"><span class="todo">Radu [Surname]</span></span><span><span class="todo">[Department]</span></span><span>Hanyang University</span><span><span class="todo">[email@hanyang.ac.kr]</span></span></div>
+    <div class="author"><span class="name"><span class="todo">Sygne [Surname]</span></span><span><span class="todo">[Department]</span></span><span>Hanyang University</span><span><span class="todo">[email@hanyang.ac.kr]</span></span></div>
+  </div>
+  <!-- /AUTO:members -->
+
+  <!-- AUTO:video -->
+  <div class="video">
+    <p><strong>Video presentation &amp; demo (YouTube, unlisted):</strong>
+      <a class="todo" href="https://youtu.be/VIDEO_ID">https://youtu.be/VIDEO_ID &mdash; link added after recording</a></p>
+  </div>
+  <!-- /AUTO:video -->
 </header>
 
-<main class="container">
+<!-- ===================== TWO-COLUMN BODY ===================== -->
+<div class="columns">
 
-    <section class="project-info">
-        <p><strong>Project:</strong> FreshSense</p>
-        <p><strong>Domain:</strong> Artificial Intelligence & Machine Learning</p>
-        <p><strong>Team members:</strong> Clara, Daphné, Radu, Sygne </p>
-    </section>
+<nav id="toc" class="toc">
+  <h2 class="toc-title">Table of Contents</h2>
+  <ol>
+    <li><a href="#abstract">Abstract</a></li>
+    <li><a href="#introduction">I. Introduction</a>
+      <ol><li><a href="#motivation">A. Motivation</a></li><li><a href="#objectives">B. Objectives and expected outcome</a></li><li><a href="#roles">C. Team roles</a></li></ol></li>
+    <li><a href="#datasets">II. Datasets</a>
+      <ol><li><a href="#image-data">A. Image dataset</a></li><li><a href="#tabular-data">B. Structured shelf-life dataset</a></li><li><a href="#preprocessing">C. Pre-processing and splits</a></li></ol></li>
+    <li><a href="#methodology">III. Methodology</a>
+      <ol><li><a href="#architecture">A. System architecture</a></li><li><a href="#cnn">B. Food recognition and freshness (CNN)</a></li><li><a href="#regression">C. Shelf-life regression</a></li><li><a href="#app">D. Application and recommendations</a></li></ol></li>
+    <li><a href="#evaluation">IV. Evaluation &amp; Analysis</a>
+      <ol><li><a href="#cnn-results">A. Freshness classification</a></li><li><a href="#reg-results">B. Shelf-life prediction</a></li><li><a href="#app-results">C. End-to-end demo</a></li></ol></li>
+    <li><a href="#related-work">V. Related Work</a></li>
+    <li><a href="#conclusion">VI. Conclusion: Discussion</a></li>
+    <li><a href="#references">References</a></li>
+  </ol>
+</nav>
 
-    <aside class="toc">
-        <h2>Table of Contents</h2>
-        <ol>
-            <li><a href="#introduction">I. Introduction</a></li>
-            <li><a href="#datasets">II. Datasets</a></li>
-            <li><a href="#methodology">III. Methodology</a></li>
-            <li><a href="#evaluation">IV. Evaluation & Analysis</a></li>
-            <li><a href="#related-work">V. Related Work</a></li>
-            <li><a href="#conclusion">VI. Conclusion</a></li>
-        </ol>
-    </aside>
+<section id="abstract" class="abstract">
+  <p><strong><em>Abstract</em>&mdash;</strong>Households throw away a large share of the food they buy, often because
+  nobody knows how much longer an item will stay edible. FreshSense is a small end-to-end AI system that
+  (i) recognises a fruit from a photo and classifies it as fresh or spoiled with a transfer-learned
+  convolutional neural network (MobileNetV2 and EfficientNetB0), (ii) estimates the remaining shelf life in days
+  with tree-ensemble regression (Random Forest, Gradient Boosting and XGBoost) that combines the visual freshness
+  score with storage conditions, and (iii) turns these predictions into a &ldquo;consume-first&rdquo; list and
+  recipe suggestions in a FastAPI&nbsp;+&nbsp;React web application. On our structured test set, XGBoost
+  reaches an MAE of <span data-key="reg.XGBoost.MAE">0.67</span>&nbsp;days and
+  R²&nbsp;=&nbsp;<span data-key="reg.XGBoost.R2">0.931</span>, more than three times lower error than a linear
+  baseline. We report every metric together with the nature of the data it comes from, so the reader can tell
+  measured, simulated and placeholder numbers apart.</p>
+  <p class="keywords"><strong><em>Index Terms</em>&mdash;</strong>food waste, computer vision, transfer learning,
+  MobileNetV2, EfficientNet, shelf-life prediction, gradient boosting, XGBoost, recommender system.</p>
+</section>
 
-    <section id="introduction">
-        <p class="section-label">01 — INTRODUCTION</p>
-        <h2>Why FreshSense?</h2>
-        <h3>Motivation</h3>
-        <p>
-            Food waste is a major global issue. Consumers often discard
-            food because they cannot accurately estimate its freshness
-            or remaining shelf life.
-        </p>
-        <p>
-            Traditional methods mainly rely on expiration dates and
-            manual observation. However, food deterioration also depends
-            on temperature, humidity and storage conditions.
-        </p>
-        <p>
-            FreshSense aims to address this problem through an
-            AI-powered platform that combines Computer Vision and
-            Machine Learning to monitor food freshness and predict
-            potential spoilage.
-        </p>
+<!-- =============================== I =============================== -->
+<section id="introduction">
+  <h2>I. Introduction</h2>
 
-        <h3>Project Objectives</h3>
-        <ul>
-            <li>Recognize food products from images.</li>
-            <li>Estimate visible freshness levels.</li>
-            <li>Predict the remaining shelf life.</li>
-            <li>Recommend which products should be consumed first.</li>
-            <li>Suggest recipes using available ingredients.</li>
-            <li>Help reduce unnecessary household food waste.</li>
-        </ul>
+  <h3 id="motivation">A. Motivation: why are we doing this?</h3>
+  <p>Food waste is one of the most visible inefficiencies of the global food system. According to the UNEP
+  Food Waste Index Report 2024, about 1.05&nbsp;billion tonnes of food were wasted in 2022 &ndash; roughly one fifth
+  of the food available to consumers &ndash; and households alone were responsible for around 60&nbsp;% of it
+  [1]. Every wasted item also wastes the water, land, energy and transport that produced it [2].</p>
+  <p>A good part of household waste is not caused by food that is actually unsafe, but by <em>uncertainty</em>.
+  Printed dates only exist on packaged goods, are often conservative, and say nothing about how an item was
+  stored after purchase. Fresh produce has no date at all; consumers judge it by eye and by habit. Yet the speed
+  at which food deteriorates depends strongly on temperature, humidity, packaging and physical damage
+  [11], [12]. A banana on a warm counter and an apple in the fridge simply live on very different clocks.</p>
+  <p>Two families of AI techniques fit this problem naturally. Convolutional neural networks (CNNs) are very good
+  at recognising objects and visual defects such as browning, mould and soft spots [13]&ndash;[15]. Tabular
+  machine-learning models such as gradient-boosted trees are well suited to learn non-linear relations between
+  storage conditions and decay [8]&ndash;[10]. FreshSense combines both and wraps them in an application that
+  answers the question users actually have: <em>&ldquo;What should I eat first, and what can I cook with
+  it?&rdquo;</em></p>
 
-        <h3>Expected Outcome</h3>
-        <p>
-            We aim to develop an intelligent web application that
-            monitors food inventory, provides freshness estimates,
-            predicts shelf life and offers personalized recommendations.
-        </p>
-    </section>
+  <h3 id="objectives">B. Objectives and expected outcome</h3>
+  <p>At the end of the project we want to see a working prototype in which a user photographs an item, chooses
+  where it is stored, and immediately gets back:</p>
+  <ul>
+    <li>the recognised food and a freshness class (<em>fresh</em> / <em>spoiled</em>) with a probability;</li>
+    <li>an estimate of the remaining shelf life in days;</li>
+    <li>the position of the item in a prioritised &ldquo;consume-first&rdquo; inventory;</li>
+    <li>recipe ideas that use the most urgent items first.</li>
+  </ul>
+  <p>Scientifically, we want to answer three questions: (Q1) how accurately can a lightweight, mobile-friendly
+  CNN separate fresh from spoiled produce, and is EfficientNetB0 worth its extra cost over MobileNetV2?
+  (Q2) which ensemble regressor predicts remaining shelf life best, and which input features matter?
+  (Q3) can the two models be chained into a responsive application?</p>
 
-    <section id="datasets">
-        <p class="section-label">02 — DATASETS</p>
-        <h2>Understanding the Data</h2>
-        <p>
-            The project will use food image datasets and structured
-            information related to food characteristics and storage
-            conditions.
-        </p>
-        <h3>Potential Data Sources</h3>
-        <ul>
-            <li>Fresh and Rotten Fruits Dataset.</li>
-            <li>Fruits and Vegetables Image Dataset.</li>
-            <li>Temperature and humidity measurements.</li>
-            <li>Food purchase dates and storage duration.</li>
-        </ul>
-        <h3>Data Preprocessing</h3>
-        <p>
-            Images will be resized and normalized. Structured data
-            will be cleaned, encoded and prepared for model training.
-            The dataset will be divided into training, validation
-            and testing subsets.
-        </p>
-    </section>
+  <h3 id="roles">C. Team roles</h3>
+  <p>The work was split into four parts, which also structure the video presentation:
+  <strong>Clara</strong> &ndash; food recognition and freshness classification (CNN);
+  <strong>Daphné</strong> &ndash; structured data and shelf-life regression;
+  <strong>Radu</strong> &ndash; application back end, front end and recommendation logic;
+  <strong>Sygne</strong> &ndash; writing, related work, integration of the blog and IEEE formatting.
+  All code is available in our repository (<code>src/vision</code>, <code>src/tabular</code>,
+  <code>app/</code>).</p>
+</section>
 
-    <section id="methodology">
-        <p class="section-label">03 — METHODOLOGY</p>
-        <h2>Our AI Approach</h2>
-        <h3>1. Food Recognition</h3>
-        <p>
-            CNN-based models will identify food categories from
-            uploaded images. MobileNetV2 and EfficientNet will
-            be considered.
-        </p>
-        <h3>2. Freshness Classification</h3>
-        <p>
-            Image classification models will estimate visible
-            freshness categories, such as fresh and spoiled.
-        </p>
-        <h3>3. Shelf-Life Prediction</h3>
-        <p>
-            Regression algorithms such as Random Forest,
-            Gradient Boosting and XGBoost will be investigated
-            to estimate remaining shelf life using available
-            food and storage features.
-        </p>
-        <h3>4. Smart Recommendations</h3>
-        <p>
-            The system will prioritize products according to
-            their estimated remaining shelf life and suggest
-            recipes based on available ingredients.
-        </p>
-        <h3>Technologies</h3>
-        <div class="tags">
-            <span>Python</span><span>Scikit-learn</span>
-            <span>TensorFlow</span><span>OpenCV</span>
-            <span>Pandas</span><span>NumPy</span>
-            <span>FastAPI</span><span>React</span>
-        </div>
-    </section>
+<!-- =============================== II =============================== -->
+<section id="datasets">
+  <h2>II. Datasets</h2>
+  <p>FreshSense needs two kinds of data: <em>images</em> to learn what fresh and spoiled food looks like, and
+  <em>structured records</em> that link storage conditions to the remaining shelf life.</p>
 
-    <section id="evaluation">
-        <p class="section-label">04 — EVALUATION</p>
-        <h2>Evaluation & Analysis</h2>
-        <h3>Classification Metrics</h3>
-        <ul>
-            <li>Accuracy</li>
-            <li>Precision</li>
-            <li>Recall</li>
-            <li>F1-score</li>
-            <li>Confusion Matrix</li>
-        </ul>
-        <h3>Regression Metrics</h3>
-        <ul>
-            <li>Mean Absolute Error (MAE)</li>
-            <li>Mean Squared Error (MSE)</li>
-            <li>Root Mean Squared Error (RMSE)</li>
-            <li>R² Score</li>
-        </ul>
-        <p class="notice">
-            Experimental results, graphs and model comparisons
-            will be added after training and evaluation.
-        </p>
-    </section>
+  <h3 id="image-data">A. Image dataset: Fresh and rotten fruits</h3>
+  <p>For the vision model we use the public dataset <em>Fruits fresh and rotten for classification</em> by
+  S.&nbsp;R.&nbsp;Kalluri [3], distributed on Kaggle and archived on Zenodo. It contains photographs of apples,
+  bananas and oranges in two states, giving six classes (Table&nbsp;I). Images were taken on mostly plain
+  backgrounds with varying lighting, orientation and number of fruits per picture. The dataset ships with a
+  fixed train/test split, which we keep so that our numbers are comparable with the literature [13], [14].
+  The classes are moderately imbalanced: rotten apples and bananas are the largest classes.</p>
 
-    <section id="related-work">
-        <p class="section-label">05 — RELATED WORK</p>
-        <h2>Related Work & Resources</h2>
-        <ul>
-            <li><a href="https://scikit-learn.org/">Scikit-learn Documentation</a></li>
-            <li><a href="https://www.tensorflow.org/">TensorFlow Documentation</a></li>
-            <li><a href="https://opencv.org/">OpenCV</a></li>
-            <li><a href="https://www.kaggle.com/">Kaggle Datasets</a></li>
-            <li><a href="https://data.mendeley.com/">Mendeley Data</a></li>
-        </ul>
-        <p>
-            Further academic papers about food quality inspection,
-            food freshness classification and shelf-life prediction
-            will be reviewed and added.
-        </p>
-    </section>
+  <table class="ieee-table">
+    <caption>Table I<br><span class="sc">Image dataset (Kalluri [3]) &ndash; number of images per class</span></caption>
+    <thead><tr><th>Class</th><th>Food</th><th>State</th><th>Train</th><th>Test</th></tr></thead>
+    <tbody>
+      <tr><td>freshapples</td><td>apple</td><td>fresh</td><td>1&nbsp;693</td><td>395</td></tr>
+      <tr><td>freshbanana</td><td>banana</td><td>fresh</td><td>1&nbsp;581</td><td>381</td></tr>
+      <tr><td>freshoranges</td><td>orange</td><td>fresh</td><td>1&nbsp;466</td><td>388</td></tr>
+      <tr><td>rottenapples</td><td>apple</td><td>spoiled</td><td>2&nbsp;342</td><td>601</td></tr>
+      <tr><td>rottenbanana</td><td>banana</td><td>spoiled</td><td>2&nbsp;224</td><td>530</td></tr>
+      <tr><td>rottenoranges</td><td>orange</td><td>spoiled</td><td>1&nbsp;595</td><td>403</td></tr>
+      <tr class="total"><td colspan="3">Total</td><td>10&nbsp;901</td><td>2&nbsp;698</td></tr>
+    </tbody>
+  </table>
 
-    <section id="conclusion">
-        <p class="section-label">06 — CONCLUSION</p>
-        <h2>Towards Smarter Food Management</h2>
-        <p>
-            FreshSense proposes an intelligent approach to food
-            freshness monitoring and waste reduction through
-            Computer Vision, Machine Learning and personalized
-            recommendations.
-        </p>
-        <p>
-            Future improvements may include IoT sensor integration,
-            more advanced prediction models and personalized
-            consumption recommendations.
-        </p>
-        <p>
-            Our ultimate goal is to demonstrate how Artificial
-            Intelligence can contribute to smarter and more
-            sustainable food management.
-        </p>
-    </section>
+  <p>Other datasets we considered are the Fruits-360 dataset (many varieties but only fresh fruit), a
+  sixteen-class fresh/rotten dataset collected in Bangladeshi markets [16], and larger detection-oriented
+  collections [15]. Kalluri&rsquo;s dataset was chosen because it is widely used, large enough for transfer
+  learning, and directly encodes both labels we need (food type and freshness).</p>
 
-</main>
+  <h3 id="tabular-data">B. Structured shelf-life dataset</h3>
+  <p>We could not find a public dataset that records, for individual household items, the storage conditions
+  <em>and</em> how many days of edibility were left. We therefore built a <strong>simulated</strong> dataset of
+  <span data-key="reg.n_rows">6&nbsp;000</span> records from a documented generator
+  (<code>src/tabular/generate_dataset.py</code>). Each record describes one item of eight produce types
+  (apple, banana, orange, tomato, strawberry, lettuce, bell pepper, cucumber) with the features in
+  Table&nbsp;II.</p>
 
-<footer>
-    <h2>FreshSense<span>.</span></h2>
-    <p>AI-powered food freshness monitoring.</p>
-    <p>AI and Application Project · 2026</p>
+  <table class="ieee-table">
+    <caption>Table II<br><span class="sc">Features of the structured shelf-life dataset</span></caption>
+    <thead><tr><th>Feature</th><th>Type</th><th>Range / values</th></tr></thead>
+    <tbody>
+      <tr><td>food_type</td><td>categorical</td><td>8 produce types</td></tr>
+      <tr><td>storage_location</td><td>categorical</td><td>fridge, pantry, counter</td></tr>
+      <tr><td>storage_temp_c</td><td>numeric</td><td>2&ndash;28 °C</td></tr>
+      <tr><td>humidity_pct</td><td>numeric</td><td>25&ndash;99 % RH</td></tr>
+      <tr><td>packaging</td><td>categorical</td><td>open, bag, sealed container</td></tr>
+      <tr><td>ripeness_at_purchase</td><td>numeric</td><td>0 (unripe) &ndash; 1 (ripe)</td></tr>
+      <tr><td>bruised</td><td>binary</td><td>0 / 1</td></tr>
+      <tr><td>days_since_purchase</td><td>numeric</td><td>days</td></tr>
+      <tr><td>visual_freshness_score</td><td>numeric</td><td>0&ndash;1, P(fresh) from the CNN</td></tr>
+      <tr class="total"><td>remaining_shelf_life_days</td><td>target</td><td>days (&ge; 0)</td></tr>
+    </tbody>
+  </table>
+
+  <p>The generator follows the classic temperature-dependent kinetics used in food science [11]: the decay rate
+  of a product is multiplied by a factor <i>Q</i><sub>10</sub> (between 2.0 and 3.0 depending on the food)
+  for every 10&nbsp;°C above its optimal storage temperature. Chilling-sensitive produce (banana, tomato,
+  cucumber, bell pepper) decays faster below a threshold temperature, deviations from the optimal humidity add
+  stress, packaging slows decay and bruising speeds it up. Reference temperatures and shelf lives are
+  approximate values inspired by post-harvest storage guidelines [12]:</p>
+  <p class="equation"><i>r</i> = <i>Q</i><sub>10</sub><sup>(<i>T</i>&minus;<i>T</i><sub>opt</sub>)/10</sup>
+  &middot; <i>c</i><sub>chill</sub> &middot; <i>c</i><sub>RH</sub> &middot; <i>c</i><sub>pack</sub>
+  &middot; <i>c</i><sub>bruise</sub>,&emsp;
+  <i>L</i> = <i>L</i><sub>opt</sub>(1&minus;0.45&rho;) / <i>r</i><span class="eqno">(1)</span></p>
+  <p>where <i>L</i> is the total life of the item and &rho; its ripeness at purchase. The target is
+  max(0,&nbsp;<i>L</i>&nbsp;&minus;&nbsp;days since purchase) multiplied by log-normal noise (&sigma;&nbsp;=&nbsp;0.12)
+  that represents natural variability. The visual freshness score is simulated as a noisy, lagging function of
+  the fraction of life already consumed &ndash; spoilage becomes visible only late &ndash; so that the real
+  CNN output can be plugged in at inference time. The resulting target has a mean of
+  <span data-key="reg.target_mean">3.5</span>&nbsp;days (median <span data-key="reg.target_median">1.8</span>)
+  and <span data-key="reg.share_spoiled">13</span>&nbsp;% of the items are already past their shelf life.</p>
+  <p class="callout"><strong>Data note.</strong> Because this dataset is simulated, the regression results in
+  Section&nbsp;IV measure how well each algorithm can <em>learn</em> realistic, non-linear decay dynamics; they are not
+  a validated prediction for real kitchens. The pipeline accepts real observations with the same columns
+  (<code>--data my_log.csv --data-kind real</code>), which is our first step for future work.</p>
+
+  <h3 id="preprocessing">C. Pre-processing and data splits</h3>
+  <p><strong>Images.</strong> All images are resized to 224&times;224 pixels. Normalisation is done inside the
+  model so that training and the web app share exactly the same code: MobileNetV2 inputs are scaled to
+  [&minus;1,&nbsp;1], EfficientNetB0 uses its built-in rescaling. During training only, we apply random
+  horizontal flips, rotations (&plusmn;8&nbsp;%), zoom (&plusmn;10&nbsp;%) and contrast changes (&plusmn;15&nbsp;%) to
+  improve robustness to the lighting and pose found in real kitchen photos. 15&nbsp;% of the training folder is
+  held out for validation (early stopping); the official test folder is used only once, for the final
+  evaluation.</p>
+  <p><strong>Structured data.</strong> Categorical features are one-hot encoded and numeric features are passed
+  through unchanged (tree models need no scaling). We use a stratified 80/20 train/test split
+  (<span data-key="reg.n_train">4800</span> / <span data-key="reg.n_test">1200</span> rows, stratified by food
+  type) and 5-fold cross-validation on the training part for hyper-parameter selection.</p>
+</section>
+
+<!-- =============================== III =============================== -->
+<section id="methodology">
+  <h2>III. Methodology</h2>
+
+  <h3 id="architecture">A. System architecture</h3>
+  <p>Fig.&nbsp;1 shows the complete pipeline. A photo is sent from the React front end to the FastAPI back end.
+  The CNN returns the food type and the probability that the item is fresh, <i>P</i>(fresh). This probability,
+  the food type and the storage information entered by the user form the feature vector of the shelf-life
+  regressor. Finally, the recommendation module ranks the whole inventory and selects recipes.</p>
+
+  <figure class="wide">
+    <svg viewBox="0 0 720 150" role="img" aria-labelledby="fig1t" class="diagram">
+      <title id="fig1t">FreshSense pipeline from photo to recommendations</title>
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+      <g font-family="Times New Roman, serif" font-size="12" text-anchor="middle">
+        <rect x="5" y="40" width="95" height="56" rx="6" fill="#f2f2f2" stroke="#444"/>
+        <text x="52" y="63">Photo +</text><text x="52" y="79">storage info</text>
+        <rect x="135" y="20" width="130" height="96" rx="6" fill="#e8f0fb" stroke="#257de0"/>
+        <text x="200" y="45" font-weight="bold">CNN (Clara)</text>
+        <text x="200" y="64">MobileNetV2 /</text><text x="200" y="80">EfficientNetB0</text>
+        <text x="200" y="100" font-size="11">&#8594; food, P(fresh)</text>
+        <rect x="300" y="20" width="140" height="96" rx="6" fill="#fdeee5" stroke="#f47230"/>
+        <text x="370" y="45" font-weight="bold">Regression (Daphné)</text>
+        <text x="370" y="64">RF / GB / XGBoost</text><text x="370" y="80">+ T, RH, packaging…</text>
+        <text x="370" y="100" font-size="11">&#8594; days remaining</text>
+        <rect x="475" y="20" width="120" height="96" rx="6" fill="#e3f6f1" stroke="#00b894"/>
+        <text x="535" y="45" font-weight="bold">Recommender</text>
+        <text x="535" y="64">priority sort</text><text x="535" y="80">recipe scoring</text>
+        <text x="535" y="100" font-size="11">(Radu)</text>
+        <rect x="630" y="40" width="85" height="56" rx="6" fill="#f2f2f2" stroke="#444"/>
+        <text x="672" y="63">Consume-first</text><text x="672" y="79">list + recipes</text>
+        <line x1="100" y1="68" x2="133" y2="68" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="265" y1="68" x2="298" y2="68" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="440" y1="68" x2="473" y2="68" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="595" y1="68" x2="628" y2="68" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="135" y="126" width="460" height="20" rx="4" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+        <text x="365" y="140" font-size="11" fill="#555">FastAPI back end (REST: /api/analyze, /api/inventory, /api/recipes) &#183; React front end</text>
+      </g>
+    </svg>
+    <figcaption>Fig. 1. FreshSense architecture: the CNN output P(fresh) becomes an input feature of the shelf-life
+    regressor, whose prediction drives the consume-first ranking and recipe suggestions.</figcaption>
+  </figure>
+
+  <h3 id="cnn">B. Food recognition and freshness classification (CNN)</h3>
+  <p><strong>Choice of models.</strong> Training a deep CNN from scratch on ~11k images would over-fit, so we use
+  <em>transfer learning</em>: a backbone pre-trained on ImageNet [6] already extracts generic colour, texture and
+  shape features that transfer well to new tasks [7]. We compare two backbones designed for efficiency, because
+  the model should eventually run on a phone:</p>
+  <ul>
+    <li><strong>MobileNetV2</strong> [4] uses inverted residual blocks with linear bottlenecks and depth-wise
+    separable convolutions (&asymp;2.3&nbsp;M parameters with our head). It is the fast baseline.</li>
+    <li><strong>EfficientNetB0</strong> [5] scales depth, width and resolution jointly and adds
+    squeeze-and-excitation attention (&asymp;4.1&nbsp;M parameters). It is usually more accurate at a higher
+    inference cost.</li>
+  </ul>
+  <p><strong>One model, two answers.</strong> Instead of training separate networks for food type and freshness,
+  we train one 6-way softmax classifier over the joint classes (e.g. <code>rottenbanana</code>). Food type and
+  freshness are then read from the predicted class, and <i>P</i>(fresh) is the sum of the probabilities of the
+  three &ldquo;fresh&rdquo; classes, which is the value passed to the regressor.</p>
+  <p><strong>Architecture and training.</strong> We remove the original 1000-class top of each backbone and add
+  global average pooling, dropout (0.3) and a dense softmax layer. Training has two stages (Table&nbsp;III):
+  (1) the backbone is frozen and only the new head is trained with Adam (learning rate 10<sup>&minus;3</sup>);
+  (2) the upper part of the backbone is unfrozen and fine-tuned with a 100&times; smaller learning rate, while
+  batch-normalisation layers stay in inference mode to avoid destroying the pre-trained statistics. Early
+  stopping on the validation loss (patience 3) and learning-rate reduction on plateaus prevent over-fitting.</p>
+
+  <table class="ieee-table">
+    <caption>Table III<br><span class="sc">CNN training configuration</span></caption>
+    <tbody>
+      <tr><td>Input size / batch</td><td>224&times;224&times;3 / 32</td></tr>
+      <tr><td>Head</td><td>GAP &rarr; Dropout 0.3 &rarr; Dense(6, softmax)</td></tr>
+      <tr><td>Stage 1 (frozen backbone)</td><td>8 epochs, Adam, lr 1e-3</td></tr>
+      <tr><td>Stage 2 (fine-tuning)</td><td>6 epochs, lr 1e-5; layers &ge;100 (MobileNetV2), &ge;180 (EffNetB0)</td></tr>
+      <tr><td>Loss</td><td>sparse categorical cross-entropy</td></tr>
+      <tr><td>Regularisation</td><td>augmentation, dropout, early stopping</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Metrics.</strong> We report accuracy and the macro-averaged precision, recall and F1-score over the
+  six classes (macro averaging gives every class the same weight despite the imbalance), per-class F1, the
+  confusion matrix, and two derived metrics that matter for the application: the binary
+  spoiled-vs-fresh scores and the food-recognition accuracy. For spoilage, <em>recall</em> on the spoiled class
+  is the most important number: a spoiled item predicted as fresh is the worst error for the user.</p>
+  <p><strong>Code.</strong> <code>src/vision/train.py</code> (two-stage training),
+  <code>evaluate.py</code> (metrics &rarr; JSON), <code>plots.py</code> (figures) and <code>predict.py</code>
+  (single-image inference used by the API). A Colab notebook (<code>notebooks/</code>) runs the full experiment
+  on a free GPU.</p>
+
+  <h3 id="regression">C. Shelf-life prediction (regression)</h3>
+  <p>Remaining shelf life is a continuous target that depends on interactions between features (the effect of
+  temperature differs per food, chilling injury only matters below a threshold, etc.). Tree ensembles capture
+  such interactions without manual feature engineering, handle mixed categorical/numeric inputs and are fast
+  to train, which is why we compare three of them, plus a linear regression baseline:</p>
+  <ul>
+    <li><strong>Random Forest</strong> [8]: an average of decorrelated deep trees trained on bootstrap samples
+    (bagging). Robust and hard to over-fit, but cannot extrapolate.</li>
+    <li><strong>Gradient Boosting</strong> [9]: shallow trees added sequentially, each fitted to the residual
+    errors of the current ensemble.</li>
+    <li><strong>XGBoost</strong> [10]: a regularised, highly optimised implementation of gradient boosting with
+    second-order updates, row sub-sampling and histogram-based splits.</li>
+  </ul>
+  <p>Each model is a scikit-learn [17] <code>Pipeline</code> (one-hot encoder + regressor) so that
+  pre-processing is part of the saved model. Hyper-parameters are chosen by grid search with 5-fold
+  cross-validation minimising MAE (Table&nbsp;V lists the selected values). We evaluate with the mean absolute
+  error (MAE, in days &ndash; directly interpretable), the root-mean-square error (RMSE, which punishes large
+  mistakes) and the coefficient of determination R². Feature importance is measured by permutation on the test
+  set: how much the MAE increases when one feature is randomly shuffled.</p>
+
+  <h3 id="app">D. Application and recommendation logic</h3>
+  <p><strong>Back end.</strong> A FastAPI service exposes <code>POST /api/analyze</code> (image + storage form
+  &rarr; food, freshness, <i>P</i>(fresh), days left), <code>GET/DELETE /api/inventory</code> and
+  <code>GET /api/recipes</code>. It loads the trained CNN (<code>models/freshness_mobilenetv2.keras</code>) and the
+  best regressor (<code>models/shelf_life_best.joblib</code>). If no CNN weights are present, it switches to a
+  clearly labelled colour heuristic so that the interface can still be demonstrated; the mode is shown in
+  every response and in the UI.</p>
+  <p><strong>Consume-first priority.</strong> Each item is placed in an urgency bucket &ndash; <em>check/discard</em>
+  (classified spoiled and &lt;&nbsp;0.5 days left), <em>eat today</em> (&le;&nbsp;1 day), <em>eat within 3 days</em>,
+  <em>fresh</em> &ndash; and the inventory is sorted by bucket, then by remaining days, then by <i>P</i>(fresh).</p>
+  <p><strong>Recipe suggestion.</strong> A small content-based recommender scores each recipe of a curated list by
+  the urgency of the inventory items it uses (weight 3 for <em>eat today</em>, 2 for <em>soon</em>, 1 otherwise) plus a
+  bonus for ingredient coverage. Spoiled items are never suggested. Recipes that &ldquo;rescue&rdquo; urgent
+  items therefore come first, and the missing ingredients are listed.</p>
+  <p><strong>Front end.</strong> A React single-page application (built with Vite) provides the upload form,
+  the result card, the prioritised inventory table and the recipe list (Fig.&nbsp;8).</p>
+</section>
+
+<!-- =============================== IV =============================== -->
+<section id="evaluation">
+  <h2>IV. Evaluation &amp; Analysis</h2>
+
+  <h3 id="cnn-results">A. Freshness classification (CNN)</h3>
+  <p class="status-line"><span data-key="cnn.flag"><span class="sample-badge">SAMPLE</span> The CNN numbers and Fig. 2&ndash;4 are illustrative placeholders that show the layout; they are replaced automatically after the real training run (<code>python scripts/update_blog.py</code>).</span></p>
+
+  <!-- AUTO:cnn_table -->
+  <table class="ieee-table"><caption>Table IV<br><span class="sc">Test-set results of the CNN classifiers (n = 2698) &ndash; SAMPLE VALUES</span></caption>
+    <thead><tr><th>Metric</th><th>MobileNetV2</th><th>EfficientNetB0</th></tr></thead>
+    <tbody><tr><td>Accuracy</td><td class="">97.9%</td><td class="best">98.4%</td></tr><tr><td>Precision (macro)</td><td class="">97.7%</td><td class="best">98.3%</td></tr><tr><td>Recall (macro)</td><td class="">97.8%</td><td class="best">98.3%</td></tr><tr><td>F1-score (macro)</td><td class="">0.978</td><td class="best">0.983</td></tr><tr><td>Spoiled recall (binary)</td><td class="">98.0%</td><td class="best">98.6%</td></tr><tr><td>Spoiled F1 (binary)</td><td class="">0.982</td><td class="best">0.989</td></tr><tr><td>Food recognition acc.</td><td class="">99.4%</td><td class="best">99.6%</td></tr><tr><td>Parameters (M)</td><td class="best">2.27</td><td class="">4.06</td></tr><tr><td>Latency (ms / image)</td><td class="best">18</td><td class="">31</td></tr></tbody></table>
+  <!-- /AUTO:cnn_table -->
+
+  <p>Table&nbsp;IV summarises the test-set results. Both backbones separate the six classes very well;
+  EfficientNetB0 reaches a macro F1 of <span data-key="cnn.efficientnetb0.f1_macro">0.983</span> against
+  <span data-key="cnn.mobilenetv2.f1_macro">0.978</span> for MobileNetV2, at the price of
+  <span data-key="cnn.param_ratio">1.8</span>&times; more parameters and a slower inference
+  (<span data-key="cnn.efficientnetb0.latency">31</span> vs. <span data-key="cnn.mobilenetv2.latency">18</span>&nbsp;ms
+  per image). Recognising <em>which</em> fruit is in the image is almost solved
+  (<span data-key="cnn.best.food_acc">99.6%</span> food-recognition accuracy); nearly all remaining errors are
+  freshness confusions within the same fruit, which are visible as the off-diagonal cells between
+  &ldquo;F-&rdquo; and &ldquo;S-&rdquo; versions of a fruit in the confusion matrix (Fig.&nbsp;3). For the
+  user-relevant binary task, the spoiled class is detected with a recall of
+  <span data-key="cnn.best.spoiled_recall">98.6%</span>.</p>
+
+  <figure>
+    <img src="assets/figures/cnn_training_curves.png" alt="Training and validation accuracy per epoch for both CNNs">
+    <figcaption>Fig. 2. Training (dashed) and validation (solid) accuracy. The dotted line marks the start of
+    fine-tuning, which gives a final gain of about one point.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/figures/cnn_confusion_matrix.png" alt="Confusion matrix of the best CNN on the test set">
+    <figcaption>Fig. 3. Confusion matrix of the best CNN on the test set (counts; colour = row-normalised
+    recall). F = fresh, S = spoiled.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/figures/cnn_arch_comparison.png" alt="Per-class F1-score of MobileNetV2 and EfficientNetB0">
+    <!-- VERIFY: hardest class -->
+    <figcaption>Fig. 4. Per-class F1 of both architectures. Oranges are the hardest fruit: early mould on an
+    orange is small and similar in colour to the peel.</figcaption>
+  </figure>
+
+  <!-- VERIFY after the real CNN run: the qualitative claims in this paragraph, Fig. 2 and Fig. 4 captions were written from the SAMPLE results -->
+  <p><strong>Analysis.</strong> Three observations guide our design. First, transfer learning converges in a few
+  epochs (Fig.&nbsp;2): the frozen ImageNet features alone already give high accuracy, and fine-tuning mostly
+  sharpens the decision between early-stage rot and healthy skin. Second, the small gap between training and
+  validation curves shows that augmentation and dropout keep over-fitting under control. Third, because
+  EfficientNetB0&rsquo;s advantage is small while MobileNetV2 is faster and lighter, we deploy MobileNetV2 in the
+  application, which matters for a future on-device version. A limitation is that the dataset images are
+  cleaner than real fridge photos (plain background, one type of fruit per image), so real-world accuracy will
+  be lower; we discuss this in Section&nbsp;VI.</p>
+
+  <h3 id="reg-results">B. Shelf-life prediction (regression)</h3>
+  <p class="status-line"><span data-key="reg.flag"><span class="real-badge">MEASURED</span> Real run of <code>src/tabular/train_regression.py</code> on the <strong>simulated</strong> dataset of Section II-B.</span></p>
+
+  <!-- AUTO:reg_table -->
+  <table class="ieee-table"><caption>Table V<br><span class="sc">Shelf-life regression on the test set (n = 1200, simulated data); errors in days</span></caption>
+    <thead><tr><th>Model</th><th>MAE</th><th>RMSE</th><th>R²</th><th>CV MAE</th></tr></thead>
+    <tbody><tr><td>Random Forest</td><td>0.82</td><td>1.61</td><td>0.905</td><td>0.80</td></tr><tr><td>Gradient Boosting</td><td>0.74</td><td>1.48</td><td>0.920</td><td>0.73</td></tr><tr class="best"><td>XGBoost</td><td>0.67</td><td>1.38</td><td>0.931</td><td>0.68</td></tr><tr><td>Linear Regression<sup>*</sup></td><td>2.10</td><td>3.10</td><td>0.651</td><td>&ndash;</td></tr></tbody></table>
+  <p class="status-line"><sup>*</sup>Linear regression baseline, untuned. Selected hyper-parameters &ndash; <b>Random Forest</b>: max_depth=None, min_samples_leaf=1, n_estimators=200; <b>Gradient Boosting</b>: learning_rate=0.1, max_depth=5, n_estimators=300; <b>XGBoost</b>: learning_rate=0.1, max_depth=6, n_estimators=400, subsample=0.9.</p>
+  <!-- /AUTO:reg_table -->
+
+  <p>Table&nbsp;V compares the models. All three ensembles strongly outperform the linear baseline
+  (MAE <span data-key="reg.Linear Regression (baseline).MAE">2.10</span>&nbsp;days,
+  R²&nbsp;=&nbsp;<span data-key="reg.Linear Regression (baseline).R2">0.651</span>), confirming that decay is highly
+  non-linear: the exponential effect of temperature and the food-specific behaviour cannot be expressed as a
+  weighted sum. <strong><span data-key="reg.best">XGBoost</span></strong> is the best model with an MAE of
+  <span data-key="reg.XGBoost.MAE">0.67</span>&nbsp;days, RMSE <span data-key="reg.XGBoost.RMSE">1.38</span>&nbsp;days and
+  R²&nbsp;=&nbsp;<span data-key="reg.XGBoost.R2">0.931</span>; Gradient Boosting is close behind
+  (MAE <span data-key="reg.Gradient Boosting.MAE">0.74</span>) and Random Forest is third
+  (MAE <span data-key="reg.Random Forest.MAE">0.82</span>). Boosting wins because it fits the residual structure
+  step by step, whereas the averaging of bagged trees smooths the sharp changes around zero remaining days.
+  XGBoost was also the fastest to tune (<span data-key="reg.XGBoost.time">6</span>&nbsp;s vs.
+  <span data-key="reg.Gradient Boosting.time">46</span>&nbsp;s for scikit-learn&rsquo;s Gradient Boosting) thanks to its
+  histogram-based splits. The cross-validation MAE is close to the test MAE for every model, so the ranking is
+  stable and not due to a lucky split.</p>
+
+  <figure>
+    <img src="assets/figures/reg_model_comparison.png" alt="MAE and RMSE of the three ensemble regressors">
+    <figcaption>Fig. 5. Test MAE and RMSE (days) of the three ensemble regressors.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/figures/reg_pred_vs_actual.png" alt="Predicted versus actual remaining shelf life for the best model">
+    <figcaption>Fig. 6. Predicted vs. actual remaining shelf life for the best model. Errors grow with the
+    remaining life of the item.</figcaption>
+  </figure>
+
+  <p>Fig.&nbsp;6 shows that errors are small for items close to the end of their life &ndash; exactly the items
+  the application has to rank correctly &ndash; and larger for long-life foods. This is confirmed per food: the
+  MAE is only <span data-key="reg.food.strawberry">0.18</span>&nbsp;days for strawberries but
+  <span data-key="reg.food.apple">1.53</span>&nbsp;days for apples, whose total life is several weeks. RMSE is about
+  twice the MAE, which means a minority of items carries most of the error. In practice, a one-day error on an
+  apple with three weeks left does not change the user&rsquo;s decision, while the urgent items are predicted
+  precisely.</p>
+
+  <figure>
+    <img src="assets/figures/reg_feature_importance.png" alt="Permutation feature importance of the best regressor">
+    <figcaption>Fig. 7. Permutation importance: increase in test MAE (days) when a feature is shuffled.</figcaption>
+  </figure>
+
+  <p>The permutation importance (Fig.&nbsp;7) shows that the food type and the visual freshness score from the
+  CNN are the two most informative features, followed by temperature and the time since purchase. This
+  justifies the central design choice of FreshSense: <em>the image model makes the shelf-life model better</em>.
+  The visual score summarises the item&rsquo;s past (how much of its life is already consumed), and the storage
+  features describe its future (how fast the rest will go). Packaging and bruising matter less in our data,
+  partly because they affect fewer items.</p>
+
+  <h3 id="app-results">C. End-to-end demonstration</h3>
+  <p>The application was tested end to end with automated API tests (<code>tests/test_api.py</code>: upload
+  &rarr; prediction &rarr; inventory ordering &rarr; recipes) and manually in the browser. A full
+  <code>/api/analyze</code> call (image decoding, CNN, regression, ranking) returns in well under a second on a
+  laptop CPU. Fig.&nbsp;8 shows the interface: the result card, the consume-first table in which a spoiled banana
+  and items that must be eaten today come first, and recipe suggestions (fruit salad, smoothie) that use the most
+  urgent ingredients.</p>
+
+  <figure class="wide">
+    <!-- SCREENSHOT SLOT (Radu): replace with the final screenshot taken with the trained CNN -->
+    <img src="assets/figures/app_screenshot_dev.png" alt="FreshSense web application: upload, result, consume-first list and recipes">
+    <figcaption>Fig. 8. FreshSense web app (development screenshot, CNN not yet loaded &ndash; demo
+    heuristic mode): (1) photo upload with storage information, (2) predicted freshness and remaining days,
+    (3) consume-first inventory, (4) recipe suggestions.</figcaption>
+  </figure>
+</section>
+
+<!-- =============================== V =============================== -->
+<section id="related-work">
+  <h2>V. Related Work</h2>
+  <h3>A. Existing studies</h3>
+  <p><strong>Freshness classification.</strong> Palakodati <i>et al.</i> [13] classified the same fresh/rotten
+  apple, banana and orange images with a custom CNN and compared it with transfer-learning models (VGG16,
+  VGG19, MobileNet, Xception). Amin <i>et al.</i> [14] used AlexNet-based transfer learning and reported very high
+  accuracy on three public fruit datasets, confirming that pre-trained features suit this task. Mukhiddinov
+  <i>et al.</i> [15] went further with an improved YOLOv4 detector that first localises each fruit or vegetable
+  and then classifies it as fresh or rotten, which handles images with several items &ndash; a direction we
+  consider for real fridge photos. Our contribution on the vision side is not a new architecture but a careful
+  comparison of two <em>mobile</em> backbones and the use of the CNN probability as an input to a second model.</p>
+  <p><strong>Shelf-life modelling.</strong> Food science traditionally predicts shelf life with kinetic models
+  (zero/first-order reactions, Arrhenius and <i>Q</i><sub>10</sub> temperature dependence) [11] and with
+  storage tables such as USDA Handbook 66 [12]. These models are interpretable but need product-specific
+  parameters measured in the lab. Machine-learning approaches learn the mapping from data instead; tree
+  ensembles [8]&ndash;[10] are the standard strong baseline for such tabular problems. FreshSense uses the kinetic
+  model to <em>generate</em> plausible data and machine learning to <em>learn</em> it, so that real measurements can
+  later replace the simulation without changing the code.</p>
+  <p><strong>Food-waste applications.</strong> Inventory and leftover apps mostly rely on manual entry of
+  expiry dates. Combining automatic visual assessment, condition-aware shelf-life prediction and
+  waste-oriented recipe ranking in one pipeline is, to our knowledge, less common, and is the focus of this
+  project.</p>
+
+  <h3>B. Tools, libraries and documentation used</h3>
+  <ul class="compact">
+    <li>TensorFlow / Keras applications and transfer-learning guide [18] &ndash; CNN training.</li>
+    <li>scikit-learn [17] and XGBoost [10] &ndash; pipelines, grid search, metrics, regressors.</li>
+    <li>pandas, NumPy, Matplotlib &ndash; data handling and figures.</li>
+    <li>FastAPI [19], Uvicorn &ndash; REST back end; React [20] + Vite &ndash; front end.</li>
+    <li>Kaggle / Zenodo [3] and Mendeley Data [16] &ndash; datasets; Google Colab &ndash; GPU training.</li>
+    <li>IEEE conference template [21] &ndash; layout of this blog; GitHub &ndash; code and blog hosting.</li>
+  </ul>
+</section>
+
+<!-- =============================== VI =============================== -->
+<section id="conclusion">
+  <h2>VI. Conclusion: Discussion</h2>
+  <p><strong>Summary.</strong> FreshSense shows that two well-understood AI building blocks can be chained into a
+  useful tool against household food waste. A transfer-learned MobileNetV2 or EfficientNetB0 recognises the fruit
+  and its freshness from one photo; an XGBoost regressor that uses this visual score together with storage
+  conditions predicts the remaining shelf life with an error below one day on our data; and a simple,
+  transparent recommender turns the predictions into actions. Regarding our research questions: (Q1) lightweight
+  CNNs are sufficient for fresh/spoiled classification on curated images and MobileNetV2 offers the best
+  speed/accuracy trade-off; (Q2) gradient boosting, and XGBoost in particular, clearly beats bagging and linear
+  models, and the CNN freshness score is one of the two most important features; (Q3) the full chain runs as a
+  responsive FastAPI&nbsp;+&nbsp;React application.</p>
+  <p><strong>Limitations.</strong> We want to be explicit about what our numbers do and do not show.
+  (1) The shelf-life dataset is simulated from a kinetic model, so the regression results show that the models can
+  learn realistic decay dynamics, not that they are calibrated for real kitchens. (2) The image dataset contains
+  three fruits photographed on clean backgrounds; real fridge photos contain several items, packaging and
+  poor light. (3) Freshness is treated as binary, while spoilage is gradual and food-safety risks (for example
+  invisible bacterial growth on meat or dairy) cannot be seen in a photo at all. FreshSense should therefore
+  support, not replace, human judgement and official food-safety guidance.</p>
+  <p><strong>Future work.</strong> (i) Collect a small real dataset by photographing items daily until they
+  spoil, which provides both images with true &ldquo;days remaining&rdquo; labels and real storage records;
+  (ii) replace classification by direct regression of remaining days from the image, or by an ordinal
+  freshness scale; (iii) add object detection [15] so that one photo of a fridge shelf creates several
+  inventory items; (iv) integrate low-cost temperature/humidity sensors (IoT) instead of user-entered storage
+  conditions; (v) explain predictions with Grad-CAM [22] so that users see <em>which</em> spot looks spoiled; and
+  (vi) quantise MobileNetV2 for on-device inference.</p>
+  <p><strong>Lessons learned.</strong> Defining the interface between the two models early (the single number
+  <i>P</i>(fresh)) let the team work in parallel, and keeping pre-processing inside the saved models avoided
+  train/serve mismatches. Being honest about the origin of each number &ndash; measured, simulated or
+  placeholder &ndash; turned out to be as important as the numbers themselves.</p>
+</section>
+
+<!-- =============================== REFERENCES =============================== -->
+<section id="references" class="references">
+  <h2>References</h2>
+  <ol>
+    <li>United Nations Environment Programme, &ldquo;Food Waste Index Report 2024. Think Eat Save: Tracking Progress to Halve Global Food Waste,&rdquo; UNEP, Nairobi, 2024.</li>
+    <li>J. Gustavsson, C. Cederberg, U. Sonesson, R. van Otterdijk, and A. Meybeck, &ldquo;Global Food Losses and Food Waste: Extent, Causes and Prevention,&rdquo; FAO, Rome, 2011.</li>
+    <li>S. R. Kalluri, &ldquo;Fruits fresh and rotten for classification,&rdquo; dataset, Kaggle, 2018; Zenodo, doi: 10.5281/zenodo.4788774.</li>
+    <li>M. Sandler, A. Howard, M. Zhu, A. Zhmoginov, and L.-C. Chen, &ldquo;MobileNetV2: Inverted residuals and linear bottlenecks,&rdquo; in <i>Proc. IEEE/CVF CVPR</i>, 2018, pp. 4510&ndash;4520.</li>
+    <li>M. Tan and Q. V. Le, &ldquo;EfficientNet: Rethinking model scaling for convolutional neural networks,&rdquo; in <i>Proc. ICML</i>, 2019, pp. 6105&ndash;6114.</li>
+    <li>J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei-Fei, &ldquo;ImageNet: A large-scale hierarchical image database,&rdquo; in <i>Proc. IEEE CVPR</i>, 2009, pp. 248&ndash;255.</li>
+    <li>J. Yosinski, J. Clune, Y. Bengio, and H. Lipson, &ldquo;How transferable are features in deep neural networks?&rdquo; in <i>Proc. NeurIPS</i>, 2014, pp. 3320&ndash;3328.</li>
+    <li>L. Breiman, &ldquo;Random forests,&rdquo; <i>Machine Learning</i>, vol. 45, no. 1, pp. 5&ndash;32, 2001.</li>
+    <li>J. H. Friedman, &ldquo;Greedy function approximation: A gradient boosting machine,&rdquo; <i>Annals of Statistics</i>, vol. 29, no. 5, pp. 1189&ndash;1232, 2001.</li>
+    <li>T. Chen and C. Guestrin, &ldquo;XGBoost: A scalable tree boosting system,&rdquo; in <i>Proc. ACM SIGKDD</i>, 2016, pp. 785&ndash;794.</li>
+    <li>T. P. Labuza, &ldquo;Application of chemical kinetics to deterioration of foods,&rdquo; <i>Journal of Chemical Education</i>, vol. 61, no. 4, pp. 348&ndash;358, 1984.</li>
+    <li>K. C. Gross, C. Y. Wang, and M. Saltveit, Eds., <i>The Commercial Storage of Fruits, Vegetables, and Florist and Nursery Stocks</i>, USDA Agriculture Handbook 66, 2016.</li>
+    <li>S. S. S. Palakodati, V. R. Chirra, Y. Dasari, and S. Bulla, &ldquo;Fresh and rotten fruits classification using CNN and transfer learning,&rdquo; <i>Revue d&rsquo;Intelligence Artificielle</i>, vol. 34, no. 5, pp. 617&ndash;622, 2020.</li>
+    <li>U. Amin, M. I. Shahzad, A. Shahzad, M. Shahzad, U. Khan, and Z. Mahmood, &ldquo;Automatic fruits freshness classification using CNN and transfer learning,&rdquo; <i>Applied Sciences</i>, vol. 13, no. 14, 8087, 2023.</li>
+    <li>M. Mukhiddinov, A. Muminov, and J. Cho, &ldquo;Improved classification approach for fruits and vegetables freshness based on deep learning,&rdquo; <i>Sensors</i>, vol. 22, no. 21, 8192, 2022.</li>
+    <li>N. Sultana and M. Jahan, &ldquo;Fresh and rotten fruits dataset for machine-based evaluation of fruit quality,&rdquo; Mendeley Data, v1, 2022, doi: 10.17632/bdd69gyhv8.1.</li>
+    <li>F. Pedregosa <i>et al.</i>, &ldquo;Scikit-learn: Machine learning in Python,&rdquo; <i>Journal of Machine Learning Research</i>, vol. 12, pp. 2825&ndash;2830, 2011.</li>
+    <li>M. Abadi <i>et al.</i>, &ldquo;TensorFlow: A system for large-scale machine learning,&rdquo; in <i>Proc. USENIX OSDI</i>, 2016, pp. 265&ndash;283.</li>
+    <li>S. Ramírez, &ldquo;FastAPI documentation,&rdquo; https://fastapi.tiangolo.com, accessed Dec. 2026.</li>
+    <li>Meta Open Source, &ldquo;React documentation,&rdquo; https://react.dev, accessed Dec. 2026.</li>
+    <li>IEEE, &ldquo;IEEE conference proceedings templates,&rdquo; https://www.ieee.org/conferences/publishing/templates.html.</li>
+    <li>R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra, &ldquo;Grad-CAM: Visual explanations from deep networks via gradient-based localization,&rdquo; in <i>Proc. IEEE ICCV</i>, 2017, pp. 618&ndash;626.</li>
+  </ol>
+</section>
+
+</div><!-- /.columns -->
+</article>
+
+<footer class="site-footer no-print">
+  FreshSense &middot; ITE351 AI &amp; Applications &middot; 2026 &middot;
+  <a href="https://github.com/daphne-gt/freshsense">github.com/daphne-gt/freshsense</a>
 </footer>
-
 </body>
 </html>

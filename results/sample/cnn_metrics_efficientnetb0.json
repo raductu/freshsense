@@ -1,0 +1,117 @@
+{
+  "arch": "efficientnetb0",
+  "data_kind": "sample",
+  "separate_test_split": true,
+  "n_test": 2698,
+  "class_names": [
+    "freshapples",
+    "freshbanana",
+    "freshoranges",
+    "rottenapples",
+    "rottenbanana",
+    "rottenoranges"
+  ],
+  "accuracy": 0.9836916234247591,
+  "precision_macro": 0.9827205355115695,
+  "recall_macro": 0.9834029543052485,
+  "f1_macro": 0.9830506585529174,
+  "per_class": {
+    "freshapples": {
+      "precision": 0.9773299748110831,
+      "recall": 0.9822784810126582,
+      "f1": 0.9797979797979799,
+      "support": 395
+    },
+    "freshbanana": {
+      "precision": 0.9818181818181818,
+      "recall": 0.9921259842519685,
+      "f1": 0.9869451697127938,
+      "support": 381
+    },
+    "freshoranges": {
+      "precision": 0.9768637532133676,
+      "recall": 0.979381443298969,
+      "f1": 0.9781209781209781,
+      "support": 388
+    },
+    "rottenapples": {
+      "precision": 0.9916107382550335,
+      "recall": 0.9833610648918469,
+      "f1": 0.9874686716791979,
+      "support": 601
+    },
+    "rottenbanana": {
+      "precision": 0.9887005649717514,
+      "recall": 0.9905660377358491,
+      "f1": 0.9896324222431667,
+      "support": 530
+    },
+    "rottenoranges": {
+      "precision": 0.98,
+      "recall": 0.9727047146401985,
+      "f1": 0.9763387297633873,
+      "support": 403
+    }
+  },
+  "binary_spoiled": {
+    "accuracy": 0.9870274277242401,
+    "precision": 0.9908316961362148,
+    "recall": 0.9863102998696219,
+    "f1": 0.9885658281607319
+  },
+  "food_recognition_accuracy": 0.9955522609340252,
+  "confusion_matrix": [
+    [
+      388,
+      1,
+      0,
+      5,
+      0,
+      1
+    ],
+    [
+      1,
+      378,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      1,
+      380,
+      0,
+      0,
+      6
+    ],
+    [
+      7,
+      1,
+      0,
+      591,
+      1,
+      1
+    ],
+    [
+      0,
+      4,
+      1,
+      0,
+      525,
+      0
+    ],
+    [
+      0,
+      0,
+      8,
+      0,
+      3,
+      392
+    ]
+  ],
+  "latency_ms_per_image": 31.0,
+  "device": "sample",
+  "params": 4057257,
+  "train_time_s": 2400
+}

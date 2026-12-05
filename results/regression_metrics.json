@@ -1,0 +1,79 @@
+{
+  "data_kind": "simulated",
+  "n_rows": 6000,
+  "n_train": 4800,
+  "n_test": 1200,
+  "target_mean_days": 3.480676666666667,
+  "target_std_days": 5.09463478501855,
+  "target_median_days": 1.75,
+  "share_already_spoiled": 0.13283333333333333,
+  "best_model": "XGBoost",
+  "models": {
+    "Linear Regression (baseline)": {
+      "MAE": 2.0961857387338054,
+      "RMSE": 3.098835046232972,
+      "R2": 0.6506395606967168,
+      "train_time_s": 0.0,
+      "best_params": {},
+      "cv_MAE": null
+    },
+    "Random Forest": {
+      "MAE": 0.8222295000000001,
+      "RMSE": 1.6127337135228905,
+      "R2": 0.9053758183298741,
+      "train_time_s": 31.3,
+      "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "n_estimators": 200
+      },
+      "cv_MAE": 0.8036754687500001
+    },
+    "Gradient Boosting": {
+      "MAE": 0.7439473291003602,
+      "RMSE": 1.4797018470972485,
+      "R2": 0.920342762890906,
+      "train_time_s": 46.4,
+      "best_params": {
+        "learning_rate": 0.1,
+        "max_depth": 5,
+        "n_estimators": 300
+      },
+      "cv_MAE": 0.7266858291592946
+    },
+    "XGBoost": {
+      "MAE": 0.6748653926372218,
+      "RMSE": 1.3769545496383224,
+      "R2": 0.9310211391764119,
+      "train_time_s": 6.1,
+      "best_params": {
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "n_estimators": 400,
+        "subsample": 0.9
+      },
+      "cv_MAE": 0.6759710303190116
+    }
+  },
+  "permutation_importance_MAE": {
+    "food_type": 2.0356452296381295,
+    "visual_freshness_score": 1.8367173244644206,
+    "storage_temp_c": 0.7384255349771409,
+    "days_since_purchase": 0.6912857531061807,
+    "humidity_pct": 0.49384385286086535,
+    "storage_location": 0.40337006588598123,
+    "ripeness_at_purchase": 0.22599008254997544,
+    "bruised": 0.1915715356441951,
+    "packaging": 0.15520711736679424
+  },
+  "best_model_MAE_by_food": {
+    "apple": 1.53,
+    "banana": 0.37,
+    "bell_pepper": 0.64,
+    "cucumber": 0.46,
+    "lettuce": 0.36,
+    "orange": 1.36,
+    "strawberry": 0.18,
+    "tomato": 0.49
+  }
+}

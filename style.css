@@ -1,182 +1,188 @@
+/* =====================================================================
+   FreshSense blog - IEEE conference style (two columns)
+   - Screen: paper-like page with a brand bar; 2 columns on wide screens,
+     1 column on phones.
+   - Print / "Save as PDF": A4, IEEE-like margins, Times 10 pt, 2 columns.
+   ===================================================================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+:root {
+  --ink: #111;
+  --muted: #555;
+  --rule: #999;
+  --brand: #286747;
+  --brand-dark: #102e24;
+  --brand-light: #a8ddb2;
+  --todo-bg: #fff3b0;
 }
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-    font-family: Arial, sans-serif;
-    color: #26352d;
-    background: #f8faf8;
-    line-height: 1.8;
+  margin: 0;
+  background: #e9ecea;
+  color: var(--ink);
+  font-family: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+  font-size: 10pt;
+  line-height: 1.22;
 }
 
-.hero {
-    min-height: 470px;
-    background: linear-gradient(120deg, #102e24, #286747);
-    color: white;
-    padding: 25px 8%;
+/* ---------- screen brand bar ---------- */
+.brandbar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 4%;
+  background: linear-gradient(120deg, var(--brand-dark), var(--brand));
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.brandbar .logo { font-size: 20px; font-weight: bold; }
+.brandbar .logo span { color: var(--brand-light); }
+.brandbar-links { display: flex; gap: 18px; align-items: center; font-size: 14px; }
+.brandbar a { color: #fff; text-decoration: none; }
+.brandbar button {
+  background: var(--brand-light); color: var(--brand-dark); border: 0; border-radius: 5px;
+  padding: 6px 12px; font-weight: bold; cursor: pointer;
 }
 
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+/* ---------- the "paper" ---------- */
+.paper {
+  background: #fff;
+  max-width: 210mm;
+  margin: 24px auto;
+  padding: 19mm 14.3mm 20mm;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .12);
 }
 
-.logo, footer h2 {
-    font-size: 27px;
-    font-weight: bold;
+.columns {
+  column-count: 2;
+  column-gap: 4.2mm;
+  text-align: justify;
+  hyphens: auto;
 }
 
-.logo span, footer span {
-    color: #9bd9a7;
+@media (max-width: 760px) {
+  .paper { padding: 18px; margin: 0; }
+  .columns { column-count: 1; }
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
+/* ---------- title block (spans both columns) ---------- */
+.title-block { text-align: center; margin-bottom: 14px; }
+.title-block h1 {
+  font-size: 22pt; font-weight: normal; line-height: 1.15; margin: 0 0 6px;
+}
+.subtitle { font-size: 10pt; font-style: italic; color: var(--muted); margin: 0 0 10px; }
+
+.authors {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 10px;
+  margin: 8px 0 10px;
+}
+@media (max-width: 760px) { .authors { grid-template-columns: repeat(2, 1fr); } }
+.author { display: flex; flex-direction: column; font-size: 9pt; line-height: 1.3; }
+.author .name { font-size: 11pt; }
+
+.video {
+  font-size: 9pt; border-top: 0.5pt solid var(--rule); border-bottom: 0.5pt solid var(--rule);
+  padding: 4px 0; margin-top: 6px;
+}
+.video p { margin: 0; }
+.video iframe { width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 0; margin-top: 6px; }
+
+/* ---------- section headings (IEEE) ---------- */
+h2 {
+  font-size: 10pt; font-weight: normal; font-variant: small-caps; letter-spacing: .3px;
+  text-align: center; margin: 12px 0 6px; break-after: avoid;
+}
+h3 { font-size: 10pt; font-weight: normal; font-style: italic; margin: 8px 0 4px; break-after: avoid; }
+
+p { margin: 0 0 6px; text-indent: 1em; }
+section > p:first-of-type, h2 + p, h3 + p, .callout, .status-line, .equation, figure + p { text-indent: 0; }
+
+ul, ol { margin: 0 0 6px; padding-left: 1.6em; }
+li { margin-bottom: 2px; }
+code { font-family: "Courier New", Courier, monospace; font-size: 8.6pt; hyphens: none; }
+a { color: #1a4f8b; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- table of contents ---------- */
+.toc { border: 0.5pt solid var(--rule); padding: 5px 8px 4px; margin-bottom: 8px; text-align: left; break-inside: avoid; }
+.toc-title { margin-top: 0; }
+.toc ol { list-style: none; padding-left: 0; margin: 0; font-size: 9pt; }
+.toc ol ol { padding-left: 1.2em; font-size: 8.5pt; }
+.toc li { margin: 1px 0; }
+
+/* ---------- abstract ---------- */
+.abstract p { font-size: 9pt; font-weight: bold; text-indent: 0; }
+.abstract p span { font-weight: bold; }
+.keywords { margin-top: 4px; }
+
+/* ---------- figures & tables ---------- */
+figure { margin: 8px 0 10px; break-inside: avoid; text-align: center; }
+figure img { width: 100%; height: auto; display: block; }
+figure.wide { column-span: all; margin: 10px 0 12px; }
+figure.wide img { max-width: 160mm; margin: 0 auto; }
+figcaption { font-size: 8pt; text-align: justify; margin-top: 3px; line-height: 1.2; }
+.diagram { width: 100%; height: auto; max-width: 175mm; }
+
+.ieee-table {
+  width: 100%; border-collapse: collapse; font-size: 8pt; margin: 6px 0 10px;
+  break-inside: avoid; text-align: center;
+}
+.ieee-table caption { font-size: 8pt; margin-bottom: 3px; line-height: 1.3; }
+.ieee-table .sc { font-variant: small-caps; }
+.ieee-table thead tr { border-top: 1pt solid #000; border-bottom: 0.5pt solid #000; }
+.ieee-table tbody tr:last-child { border-bottom: 1pt solid #000; }
+.ieee-table tbody tr:first-child { border-top: 1pt solid #000; }
+.ieee-table thead + tbody tr:first-child { border-top: 0; }
+.ieee-table th, .ieee-table td { padding: 1.5px 4px; }
+.ieee-table td:first-child, .ieee-table th:first-child { text-align: left; }
+.ieee-table tr.total td { border-top: 0.5pt solid #000; }
+.ieee-table .best { font-weight: bold; }
+
+.equation { text-align: center; margin: 6px 0; position: relative; }
+.eqno { position: absolute; right: 0; }
+
+.callout { font-size: 9pt; border-left: 2pt solid var(--brand); padding: 3px 6px; background: #f3f8f4; }
+.status-line { font-size: 8.5pt; font-style: italic; color: var(--muted); text-align: left; }
+.sample-badge {
+  display: inline-block; font-style: normal; font-weight: bold; font-size: 7.5pt;
+  color: #fff; background: #c62828; padding: 0 4px; border-radius: 2px; margin-right: 3px;
+}
+.real-badge {
+  display: inline-block; font-style: normal; font-weight: bold; font-size: 7.5pt;
+  color: #fff; background: var(--brand); padding: 0 4px; border-radius: 2px; margin-right: 3px;
+}
+.compact li { margin-bottom: 0; }
+
+/* placeholders that MUST be filled before submission */
+.todo { background: var(--todo-bg); outline: 1px dashed #d1a400; }
+
+/* ---------- references ---------- */
+.references ol { font-size: 8pt; padding-left: 2.2em; list-style: none; counter-reset: ref; text-align: left; }
+.references li { counter-increment: ref; position: relative; margin-bottom: 2px; }
+.references li::before { content: "[" counter(ref) "]"; position: absolute; left: -2.2em; }
+
+.site-footer {
+  text-align: center; color: #555; font-family: Arial, Helvetica, sans-serif; font-size: 13px; padding: 4px 0 28px;
 }
 
-.hero-content {
-    max-width: 750px;
-    margin: 85px auto 60px;
-}
+/* =====================================================================
+   PRINT  ->  Chrome / Edge: Ctrl+P, "Save as PDF", A4, margins "Default",
+   "Background graphics" ON.  (or: bash scripts/export_pdf.sh)
+   ===================================================================== */
+@page { size: A4; margin: 17mm 14.3mm 20mm; }
 
-.eyebrow, .section-label {
-    color: #6da980;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.hero .eyebrow {
-    color: #a8ddb2;
-}
-
-.hero h1 {
-    font-size: clamp(34px, 5vw, 55px);
-    line-height: 1.2;
-    margin: 15px 0;
-}
-
-.hero h1 span {
-    color: #a8ddb2;
-}
-
-.hero-content p:not(.eyebrow) {
-    color: #d6e6db;
-    margin-bottom: 25px;
-}
-
-.hero-button {
-    display: inline-block;
-    background: #a8ddb2;
-    color: #173c29;
-    padding: 12px 22px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.container {
-    max-width: 900px;
-    margin: 45px auto;
-    padding: 0 25px;
-}
-
-.project-info, .toc {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    margin-bottom: 30px;
-    border: 1px solid #e5ebe6;
-}
-
-.toc h2 {
-    font-size: 21px;
-    margin-bottom: 12px;
-}
-
-.toc ol {
-    padding-left: 25px;
-}
-
-a {
-    color: #287449;
-}
-
-section {
-    padding: 40px 0;
-    border-bottom: 1px solid #e2e9e3;
-    scroll-margin-top: 20px;
-}
-
-section h2 {
-    font-size: 30px;
-    margin: 8px 0 20px;
-    color: #204b35;
-}
-
-section h3 {
-    font-size: 19px;
-    margin: 22px 0 8px;
-}
-
-section p, section li {
-    color: #56645b;
-}
-
-section ul {
-    padding-left: 25px;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.tags span {
-    background: #e5f2e8;
-    color: #286747;
-    padding: 5px 13px;
-    border-radius: 20px;
-    font-size: 13px;
-}
-
-.notice {
-    margin-top: 20px;
-    padding: 15px;
-    background: #edf5ee;
-    border-left: 4px solid #43845a;
-}
-
-footer {
-    text-align: center;
-    background: #102e24;
-    color: white;
-    padding: 40px 20px;
-}
-
-footer p {
-    color: #c5d7ca;
-    font-size: 14px;
-}
-
-@media (max-width: 600px) {
-    .hero {
-        padding: 20px;
-    }
-
-    .hero-content {
-        margin-top: 65px;
-    }
-
-    .container {
-        padding: 0 18px;
-    }
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .paper { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+  .columns { column-count: 2; }
+  .authors { grid-template-columns: repeat(4, 1fr); }
+  a { color: inherit; }
+  .video a { color: #1a4f8b; }
+  .video iframe { display: none; }
+  h2, h3 { break-after: avoid; }
+  figure, table, .toc { break-inside: avoid; }
+  p { orphans: 2; widows: 2; }
 }
